@@ -3,370 +3,263 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Phelipe Lorran — Full Stack Developer, Designer & Assessor de Diretoria" />
+  <meta name="description" content="Phelipe Lorran de Lucca — Designer, Dev Front-end e Filmmaker. Ribeirão Preto, Brasil." />
   <meta property="og:title" content="Phelipe Lorran" />
-  <meta property="og:description" content="Full Stack Developer, Designer & Empreendedor" />
-  <meta property="og:type" content="website" />
+  <meta property="og:description" content="Design que prova. Código que entrega." />
   <title>Phelipe Lorran</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <div id="cursor-glow"></div>
-
   <!-- NAV -->
   <nav id="nav">
-    <div class="nav-wrap">
-      <a href="#hero" class="nav-logo">PL<span>.</span></a>
-      <ul class="nav-list" id="nav-list">
-        <li><a href="#about">Sobre</a></li>
-        <li><a href="#experience">Experiência</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projetos</a></li>
-        <li><a href="#contact" class="cta-link">Contato</a></li>
+    <div class="nav-inner">
+      <a href="#" class="logo">PL<span>.</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#sobre">sobre</a></li>
+        <li><a href="#trabalhos">trabalhos</a></li>
+        <li><a href="#stack">stack</a></li>
+        <li><a href="#contato" class="nav-cta">contato</a></li>
       </ul>
-      <button class="hamburger" id="hamburger" aria-label="Menu">
-        <span></span><span></span><span></span>
+      <button class="burger" id="burger" aria-label="Abrir menu">
+        <span></span><span></span>
       </button>
     </div>
   </nav>
 
   <!-- HERO -->
   <section id="hero">
-    <canvas id="canvas"></canvas>
-    <div class="hero-wrap">
-      <span class="hero-available">
-        <i class="pulse-dot"></i> Disponível para projetos
-      </span>
-      <h1 class="hero-name">
-        <span class="name-first">Phelipe</span>
-        <span class="name-last gtext">Lorran</span>
-      </h1>
-      <div class="hero-role">
-        <span class="mono-prefix">// </span><span id="tw"></span><span class="tw-cursor">█</span>
-      </div>
-      <p class="hero-bio">
-        Visionário com olhar empreendedor e de escala, apaixonado por novas tecnologias
-        e sempre buscando aprender mais para criar produtos digitais de alto impacto.
+    <canvas id="mesh" aria-hidden="true"></canvas>
+    <div class="hero-inner">
+      <p class="hero-loc">
+        <span class="live-dot"></span>
+        Ribeirão Preto, Brasil
       </p>
-      <div class="hero-btns">
-        <a href="#projects" class="btn primary-btn">
-          Ver Projetos
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <a href="#contact" class="btn ghost-btn">Entre em Contato</a>
-      </div>
-      <div class="hero-socials">
-        <a href="https://github.com/httpsphl" target="_blank" rel="noopener" class="social-a">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-          GitHub
-        </a>
-        <span class="social-divider">·</span>
-        <a href="https://www.linkedin.com/in/phelipel/" target="_blank" rel="noopener" class="social-a">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-          LinkedIn
-        </a>
+      <h1 class="hero-name">
+        <span class="hn1">Phelipe</span>
+        <span class="hn2">Lorran</span>
+      </h1>
+      <p class="hero-tag">Design que prova.<br /><em>Código que entrega.</em></p>
+      <p class="hero-roles">
+        Assessor de Diretoria
+        <span>·</span> Designer
+        <span>·</span> Dev Front-end
+        <span>·</span> Filmmaker
+        <span>·</span> Editor
+      </p>
+      <div class="hero-cta">
+        <a href="#trabalhos" class="btn-p">Ver trabalhos</a>
+        <a href="#contato" class="btn-g">Fale comigo</a>
       </div>
     </div>
-    <div class="scroll-hint">
+    <div class="scroll-hint" aria-hidden="true">
       <span>scroll</span>
-      <div class="scroll-line"></div>
+      <div class="sh-line"></div>
     </div>
   </section>
 
-  <!-- ABOUT -->
-  <section id="about" class="s">
-    <div class="container">
-      <p class="s-tag">// sobre mim</p>
-      <h2 class="s-title">Quem é <span class="gtext">Phelipe Lorran</span></h2>
-      <div class="about-grid">
-        <div class="about-text reveal">
-          <p>Sou uma pessoa <strong>visionária</strong> com um olhar empreendedor e de escala, extremamente interessado em novas tecnologias e sempre buscando aprender mais e expandir meus horizontes.</p>
-          <p>Com atuação em <strong>desenvolvimento full stack</strong>, <strong>design de interfaces</strong>, <strong>produção audiovisual</strong> e <strong>assessoria executiva</strong>, crio soluções digitais de alto impacto para empresas dos setores de saúde e tecnologia.</p>
+  <!-- SOBRE -->
+  <section id="sobre" class="s">
+    <div class="container sobre-grid">
+      <div class="sobre-aside">
+        <p class="s-tag reveal">01 — sobre</p>
+        <div class="deco-rings reveal" aria-hidden="true">
+          <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="90" stroke="currentColor" stroke-width="0.5"/>
+            <circle cx="100" cy="100" r="64" stroke="currentColor" stroke-width="0.5"/>
+            <circle cx="100" cy="100" r="38" stroke="currentColor" stroke-width="0.5"/>
+            <circle cx="100" cy="100" r="14" stroke="currentColor" stroke-width="0.5"/>
+            <line x1="10" y1="100" x2="190" y2="100" stroke="currentColor" stroke-width="0.5"/>
+            <line x1="100" y1="10" x2="100" y2="190" stroke="currentColor" stroke-width="0.5"/>
+          </svg>
         </div>
-        <div class="stats-grid reveal">
-          <div class="stat-card">
-            <span class="stat-num" data-target="5">0</span>
-            <span class="stat-label">Clientes ativos</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-num" data-target="4">0</span>
-            <span class="stat-label">Apps criados</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-num" data-target="3">0</span>
-            <span class="stat-label">Anos de exp.</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-num" data-target="10">0</span>
-            <span class="stat-label">Projetos entregues</span>
-          </div>
+      </div>
+      <div class="sobre-main">
+        <h2 class="sobre-h reveal">
+          Vivo na interseção entre<br />
+          <em>saúde, tecnologia</em><br />
+          e linguagem visual.
+        </h2>
+        <div class="sobre-body reveal">
+          <p>Sou de Ribeirão Preto, Brasil. Construo interfaces para plataformas de educação médica, materiais de marketing para equipamentos cirúrgicos, sites institucionais e soluções de captura de dados. Quando o trabalho pede, produzo o vídeo também.</p>
+          <p>Atualmente sou Assessor de Diretoria na SOBRACAM e trabalho como designer e desenvolvedor front-end para Portal Klarea, Hospital Esselense, Innport e Vlearn Health. Na AUVP Capital, edito vídeo.</p>
+          <p>Antes do trabalho vem o problema. Antes do problema, a curiosidade.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- EXPERIENCE -->
-  <section id="experience" class="s">
+  <!-- TRABALHOS -->
+  <section id="trabalhos" class="s">
     <div class="container">
-      <p class="s-tag">// trajetória</p>
-      <h2 class="s-title">Experiência <span class="gtext">Profissional</span></h2>
-      <div class="timeline">
+      <div class="s-header reveal">
+        <p class="s-tag">02 — trabalhos</p>
+        <h2 class="s-title">Projetos <em>selecionados</em></h2>
+      </div>
+      <ol class="works">
 
-        <div class="tl-item reveal">
-          <div class="tl-dot"></div>
-          <div class="tl-card">
-            <span class="tl-badge">Atual</span>
-            <h3>Assessor de Diretoria</h3>
-            <p class="tl-org">Sociedade Brasileira de Cirurgia Ambulatorial — SOBRACAM</p>
-            <p class="tl-desc">Suporte estratégico e operacional à diretoria da principal associação médica de cirurgia ambulatorial do Brasil, coordenando projetos e iniciativas institucionais de alto nível.</p>
-          </div>
-        </div>
-
-        <div class="tl-item reveal">
-          <div class="tl-dot"></div>
-          <div class="tl-card">
-            <span class="tl-badge">Atual</span>
-            <h3>Designer & Dev. Full Stack</h3>
-            <p class="tl-org">SOBRACAM · Portal Klarea · Hospital Esselense · Innport · Vlearn Health</p>
-            <p class="tl-desc">Design de interfaces e desenvolvimento para múltiplos clientes do setor de saúde e tecnologia, entregando experiências digitais modernas, acessíveis e performáticas.</p>
-            <div class="tl-tags">
-              <span>React</span><span>Next.js</span><span>TypeScript</span><span>Tailwind CSS</span><span>Figma</span>
+        <li class="w-item reveal">
+          <span class="w-num" aria-hidden="true">01</span>
+          <div class="w-body">
+            <div class="w-top">
+              <h3 class="w-title">Portal Klarea</h3>
+              <span class="w-year">2024</span>
             </div>
+            <p class="w-cat">Educação Médica · Design · Front-end</p>
+            <p class="w-desc">Plataforma de educação médica com interface projetada para engajar profissionais de saúde. Design de interface e desenvolvimento front-end completos.</p>
+            <div class="w-tech"><span>React</span><span>TypeScript</span><span>CSS</span><span>Figma</span></div>
           </div>
-        </div>
+        </li>
 
-        <div class="tl-item reveal">
-          <div class="tl-dot"></div>
-          <div class="tl-card">
-            <span class="tl-badge">Atual</span>
-            <h3>Editor de Vídeos</h3>
-            <p class="tl-org">AUVP Capital</p>
-            <p class="tl-desc">Edição e produção de conteúdo audiovisual para uma das principais plataformas de educação financeira do Brasil.</p>
+        <li class="w-item reveal">
+          <span class="w-num" aria-hidden="true">02</span>
+          <div class="w-body">
+            <div class="w-top">
+              <h3 class="w-title">Innport</h3>
+              <span class="w-year">2024</span>
+            </div>
+            <p class="w-cat">Simuladores Cirúrgicos · Front-end · Marketing</p>
+            <p class="w-desc">Portfólio institucional responsivo para empresa de simuladores cirúrgicos — X-Grid™, SAFE BX, ECHO SAFE, STEMA. HTML/CSS/JS puro, sem dependências externas.</p>
+            <div class="w-tech"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
           </div>
-        </div>
+        </li>
 
-        <div class="tl-item reveal">
-          <div class="tl-dot"></div>
-          <div class="tl-card">
-            <h3>Film Maker</h3>
-            <p class="tl-org">Hospital Esselense</p>
-            <p class="tl-desc">Produção, direção e edição de conteúdo audiovisual para comunicação institucional e marketing hospitalar.</p>
+        <li class="w-item reveal">
+          <span class="w-num" aria-hidden="true">03</span>
+          <div class="w-body">
+            <div class="w-top">
+              <h3 class="w-title">SOBRACAM</h3>
+              <span class="w-year">2023 —</span>
+            </div>
+            <p class="w-cat">Saúde · Institucional · Design</p>
+            <p class="w-desc">Site institucional, e-mails, páginas HTML e materiais para a Sociedade Brasileira de Cirurgia Ambulatorial. Design e desenvolvimento contínuos como Assessor de Diretoria.</p>
+            <div class="w-tech"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Figma</span></div>
           </div>
-        </div>
+        </li>
 
-        <div class="tl-item reveal">
-          <div class="tl-dot"></div>
-          <div class="tl-card">
-            <h3>Professor de Tecnologia</h3>
-            <p class="tl-org">Escola de Cursos de Tecnologia</p>
-            <p class="tl-desc">Docência em cursos de tecnologia, formando novos profissionais em desenvolvimento, design e ferramentas digitais.</p>
+        <li class="w-item reveal">
+          <span class="w-num" aria-hidden="true">04</span>
+          <div class="w-body">
+            <div class="w-top">
+              <h3 class="w-title">Vencord Plugins</h3>
+              <span class="w-year">2024</span>
+            </div>
+            <p class="w-cat">Open Source · Discord · TypeScript</p>
+            <p class="w-desc">Dois plugins para o Vencord: VideoWallpaper (wallpapers em vídeo na interface do Discord) e MediaGallery (galeria de mídia aprimorada).</p>
+            <div class="w-tech"><span>TypeScript</span><span>React</span></div>
           </div>
-        </div>
+        </li>
 
+        <li class="w-item reveal">
+          <span class="w-num" aria-hidden="true">05</span>
+          <div class="w-body">
+            <div class="w-top">
+              <h3 class="w-title">Hospital Esselense</h3>
+              <span class="w-year">2022 —</span>
+            </div>
+            <p class="w-cat">Saúde · Audiovisual · Design Institucional</p>
+            <p class="w-desc">Filmmaker e designer institucional. Produção, direção e edição de conteúdo audiovisual para comunicação interna e marketing hospitalar.</p>
+            <div class="w-tech"><span>DaVinci Resolve</span><span>After Effects</span><span>Figma</span></div>
+          </div>
+        </li>
+
+        <li class="w-item reveal">
+          <span class="w-num" aria-hidden="true">06</span>
+          <div class="w-body">
+            <div class="w-top">
+              <h3 class="w-title">AUVP Capital</h3>
+              <span class="w-year">2024 —</span>
+            </div>
+            <p class="w-cat">Finanças · Educação · Vídeo</p>
+            <p class="w-desc">Edição de vídeo para conteúdo de educação financeira. Uma das maiores plataformas de investimento independente do Brasil.</p>
+            <div class="w-tech"><span>DaVinci Resolve</span><span>After Effects</span></div>
+          </div>
+        </li>
+
+      </ol>
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <section id="stack" class="s">
+    <div class="container">
+      <div class="s-header reveal">
+        <p class="s-tag">03 — stack</p>
+        <h2 class="s-title">Ferramentas <em>&amp; linguagens</em></h2>
+      </div>
+      <div class="stack-table">
+        <div class="st-row reveal">
+          <p class="st-cat">Front-end</p>
+          <p class="st-items">HTML · CSS · JavaScript · React · TypeScript</p>
+        </div>
+        <div class="st-row reveal">
+          <p class="st-cat">Design</p>
+          <p class="st-items">Figma · Canva</p>
+        </div>
+        <div class="st-row reveal">
+          <p class="st-cat">Audiovisual</p>
+          <p class="st-items">DaVinci Resolve · After Effects</p>
+        </div>
+        <div class="st-row reveal">
+          <p class="st-cat">Ferramentas</p>
+          <p class="st-items">Git · GitHub · Python</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- SKILLS -->
-  <section id="skills" class="s">
+  <!-- CONTATO -->
+  <section id="contato" class="s">
     <div class="container">
-      <p class="s-tag">// tecnologias</p>
-      <h2 class="s-title">Minhas <span class="gtext">Skills</span></h2>
-      <div class="skills-wrap">
-
-        <div class="skill-group reveal">
-          <div class="sg-header">
-            <span class="sg-icon">⚡</span>
-            <h3>Frontend</h3>
-          </div>
-          <div class="badges">
-            <span class="badge">React</span>
-            <span class="badge">Next.js 14</span>
-            <span class="badge">TypeScript</span>
-            <span class="badge">Tailwind CSS</span>
-            <span class="badge">Framer Motion</span>
-            <span class="badge">shadcn/ui</span>
-            <span class="badge">TanStack Query</span>
-            <span class="badge">HTML5 / CSS3</span>
-          </div>
-        </div>
-
-        <div class="skill-group reveal">
-          <div class="sg-header">
-            <span class="sg-icon">🛠</span>
-            <h3>Backend</h3>
-          </div>
-          <div class="badges">
-            <span class="badge">Node.js</span>
-            <span class="badge">SQLite</span>
-            <span class="badge">better-sqlite3</span>
-            <span class="badge">REST APIs</span>
-          </div>
-        </div>
-
-        <div class="skill-group reveal">
-          <div class="sg-header">
-            <span class="sg-icon">🎨</span>
-            <h3>Design</h3>
-          </div>
-          <div class="badges">
-            <span class="badge">Figma</span>
-            <span class="badge">UI/UX Design</span>
-            <span class="badge">Design Systems</span>
-            <span class="badge">Prototipagem</span>
-            <span class="badge">Identidade Visual</span>
-          </div>
-        </div>
-
-        <div class="skill-group reveal">
-          <div class="sg-header">
-            <span class="sg-icon">🎬</span>
-            <h3>Audiovisual</h3>
-          </div>
-          <div class="badges">
-            <span class="badge">Premiere Pro</span>
-            <span class="badge">After Effects</span>
-            <span class="badge">DaVinci Resolve</span>
-            <span class="badge">Film Making</span>
-          </div>
-        </div>
-
+      <div class="contato-wrap reveal">
+        <p class="s-tag">04 — contato</p>
+        <h2 class="contato-h">Vamos trabalhar <em>juntos.</em></h2>
+        <p class="contato-sub">Projetos, colaborações ou apenas uma conversa — estou disponível.</p>
       </div>
-    </div>
-  </section>
-
-  <!-- PROJECTS -->
-  <section id="projects" class="s">
-    <div class="container">
-      <p class="s-tag">// portfólio</p>
-      <h2 class="s-title">Projetos <span class="gtext">Destaque</span></h2>
-      <div class="projects-grid">
-
-        <div class="proj-card reveal" data-tilt>
-          <div class="proj-glow"></div>
-          <div class="proj-top">
-            <span class="proj-emoji">🏥</span>
-            <a href="https://github.com/httpsphl" target="_blank" rel="noopener" class="proj-link" aria-label="Ver no GitHub">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
+      <div class="contato-links reveal">
+        <a href="mailto:codezaph@gmail.com" class="c-link">
+          <div class="cl-left">
+            <span class="cl-cat">Email</span>
+            <span class="cl-val">codezaph@gmail.com</span>
           </div>
-          <h3>InfoData</h3>
-          <p>Portal de consulta de registros da ANVISA com busca em tempo real em mais de 76MB de dados. Abrange medicamentos, cosméticos, alimentos, saneantes e produtos de saúde.</p>
-          <div class="proj-tags">
-            <span>Next.js 14</span><span>TypeScript</span><span>SQLite</span><span>Tailwind CSS</span>
+          <div class="cl-right">
+            <div class="cl-line"></div>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
-        </div>
-
-        <div class="proj-card reveal" data-tilt>
-          <div class="proj-glow"></div>
-          <div class="proj-top">
-            <span class="proj-emoji">💪</span>
-            <a href="https://github.com/httpsphl" target="_blank" rel="noopener" class="proj-link" aria-label="Ver no GitHub">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
-          </div>
-          <h3>GymFlow</h3>
-          <p>App de treino de academia com montagem de fichas personalizadas, acompanhamento de séries e evolução de carga ao longo do tempo.</p>
-          <div class="proj-tags">
-            <span>React</span><span>TypeScript</span><span>Node.js</span>
-          </div>
-        </div>
-
-        <div class="proj-card reveal" data-tilt>
-          <div class="proj-glow"></div>
-          <div class="proj-top">
-            <span class="proj-emoji">📅</span>
-            <a href="https://github.com/httpsphl" target="_blank" rel="noopener" class="proj-link" aria-label="Ver no GitHub">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
-          </div>
-          <h3>FisioBook</h3>
-          <p>Sistema de agendamentos para fisioterapeuta com gestão de pacientes, controle de horários e histórico completo de sessões.</p>
-          <div class="proj-tags">
-            <span>React</span><span>TypeScript</span><span>SQLite</span>
-          </div>
-        </div>
-
-        <div class="proj-card reveal" data-tilt>
-          <div class="proj-glow"></div>
-          <div class="proj-top">
-            <span class="proj-emoji">🥗</span>
-            <a href="https://github.com/httpsphl" target="_blank" rel="noopener" class="proj-link" aria-label="Ver no GitHub">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-            </a>
-          </div>
-          <h3>NutriPlan</h3>
-          <p>App de planejamento de dieta com cálculo de macros, criação de planos alimentares personalizados e acompanhamento de metas nutricionais.</p>
-          <div class="proj-tags">
-            <span>React</span><span>TypeScript</span><span>Node.js</span>
-          </div>
-        </div>
-
-      </div>
-      <div class="projects-footer reveal">
-        <a href="https://github.com/httpsphl" target="_blank" rel="noopener" class="btn ghost-btn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-          Ver todos no GitHub
         </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact" class="s">
-    <div class="container">
-      <p class="s-tag">// contato</p>
-      <h2 class="s-title">Vamos <span class="gtext">Conversar</span></h2>
-      <p class="contact-intro">Seja para um projeto novo, uma parceria ou apenas um café virtual — estou sempre aberto a novas conexões e oportunidades.</p>
-      <div class="contact-cards">
-
-        <a href="mailto:codezaph@gmail.com" class="contact-card reveal">
-          <div class="cc-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8l7.89 5.26a2 2 0 0 0 2.22 0L21 8M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2z"/></svg>
+        <a href="https://github.com/httpsphl" target="_blank" rel="noopener" class="c-link">
+          <div class="cl-left">
+            <span class="cl-cat">GitHub</span>
+            <span class="cl-val">httpsphl</span>
           </div>
-          <div class="cc-body">
-            <p class="cc-label">E-mail</p>
-            <p class="cc-value">codezaph@gmail.com</p>
+          <div class="cl-right">
+            <div class="cl-line"></div>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
-          <svg class="cc-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-
-        <a href="https://github.com/httpsphl" target="_blank" rel="noopener" class="contact-card reveal">
-          <div class="cc-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+        <a href="https://www.linkedin.com/in/phelipel/" target="_blank" rel="noopener" class="c-link">
+          <div class="cl-left">
+            <span class="cl-cat">LinkedIn</span>
+            <span class="cl-val">phelipel</span>
           </div>
-          <div class="cc-body">
-            <p class="cc-label">GitHub</p>
-            <p class="cc-value">httpsphl</p>
+          <div class="cl-right">
+            <div class="cl-line"></div>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
-          <svg class="cc-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-
-        <a href="https://www.linkedin.com/in/phelipel/" target="_blank" rel="noopener" class="contact-card reveal">
-          <div class="cc-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-          </div>
-          <div class="cc-body">
-            <p class="cc-label">LinkedIn</p>
-            <p class="cc-value">phelipel</p>
-          </div>
-          <svg class="cc-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-
       </div>
     </div>
   </section>
 
   <!-- FOOTER -->
   <footer>
-    <div class="container footer-inner">
-      <span class="nav-logo">PL<span>.</span></span>
-      <p>Desenvolvido por <strong>Phelipe Lorran</strong> · 2026</p>
-      <div class="footer-links">
+    <div class="container foot-inner">
+      <a href="#" class="logo">PL<span>.</span></a>
+      <p>© 2025 Phelipe Lorran de Lucca</p>
+      <div class="foot-links">
         <a href="https://github.com/httpsphl" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/phelipel/" target="_blank" rel="noopener">LinkedIn</a>
       </div>

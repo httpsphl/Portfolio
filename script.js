@@ -1,262 +1,110 @@
-/* ========= CURSOR GLOW ========= */
-const cursorGlow = document.getElementById('cursor-glow');
-document.addEventListener('mousemove', e => {
-  cursorGlow.style.left = e.clientX + 'px';
-  cursorGlow.style.top  = e.clientY + 'px';
-});
-
-/* ========= NAVBAR SCROLL ========= */
+/* ===== NAV SCROLL ===== */
 const nav = document.getElementById('nav');
 window.addEventListener('scroll', () => {
   nav.classList.toggle('scrolled', window.scrollY > 60);
 }, { passive: true });
 
-/* ========= HAMBURGER MENU ========= */
-const hamburger = document.getElementById('hamburger');
-const navList   = document.getElementById('nav-list');
+/* ===== BURGER ===== */
+const burger    = document.getElementById('burger');
+const navLinks  = document.getElementById('navLinks');
 
-hamburger.addEventListener('click', () => {
-  hamburger.classList.toggle('open');
-  navList.classList.toggle('open');
-  document.body.style.overflow = navList.classList.contains('open') ? 'hidden' : '';
+burger.addEventListener('click', () => {
+  const open = burger.classList.toggle('open');
+  navLinks.classList.toggle('open', open);
+  document.body.style.overflow = open ? 'hidden' : '';
 });
 
-navList.querySelectorAll('a').forEach(a => {
-  a.addEventListener('click', () => {
-    hamburger.classList.remove('open');
-    navList.classList.remove('open');
-    document.body.style.overflow = '';
-  });
-});
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  burger.classList.remove('open');
+  navLinks.classList.remove('open');
+  document.body.style.overflow = '';
+}));
 
-/* ========= PARTICLE CANVAS ========= */
-const canvas = document.getElementById('canvas');
+/* ===== MESH CANVAS ===== */
+const canvas = document.getElementById('mesh');
 const ctx    = canvas.getContext('2d');
-let particles = [];
-let mouse = { x: null, y: null };
+const COLS = 14, ROWS = 9;
+let pts = [], W, H, t = 0, rafId;
 
-function resizeCanvas() {
-  canvas.width  = canvas.offsetWidth;
-  canvas.height = canvas.offsetHeight;
+function buildMesh() {
+  W = canvas.width  = canvas.offsetWidth;
+  H = canvas.height = canvas.offsetHeight;
+  pts = [];
+  const cw = W / (COLS - 1);
+  const ch = H / (ROWS - 1);
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+      pts.push({
+        ox: c * cw,
+        oy: r * ch,
+        ph: Math.random() * Math.PI * 2,
+        sp: 0.22 + Math.random() * 0.32,
+        am: 9 + Math.random() * 16,
+      });
+    }
+  }
 }
 
-window.addEventListener('resize', () => {
-  resizeCanvas();
-  initParticles();
-}, { passive: true });
+function px(i) { return pts[i].ox + Math.sin(t * pts[i].sp + pts[i].ph) * pts[i].am; }
+function py(i) { return pts[i].oy + Math.cos(t * pts[i].sp * 0.65 + pts[i].ph) * pts[i].am * 0.7; }
 
-document.addEventListener('mousemove', e => {
-  const r = canvas.getBoundingClientRect();
-  mouse.x = e.clientX - r.left;
-  mouse.y = e.clientY - r.top;
-}, { passive: true });
+function drawMesh() {
+  ctx.clearRect(0, 0, W, H);
+  t += 0.0035;
+  ctx.strokeStyle = 'rgba(0,224,196,0.055)';
+  ctx.lineWidth   = 0.75;
 
-document.addEventListener('mouseleave', () => {
-  mouse.x = null;
-  mouse.y = null;
-});
-
-class Particle {
-  constructor() { this.reset(true); }
-
-  reset(initial = false) {
-    this.x  = Math.random() * canvas.width;
-    this.y  = initial ? Math.random() * canvas.height : (Math.random() < 0.5 ? -10 : canvas.height + 10);
-    this.vx = (Math.random() - 0.5) * 0.35;
-    this.vy = (Math.random() - 0.5) * 0.35;
-    this.size  = Math.random() * 1.8 + 0.4;
-    this.alpha = Math.random() * 0.45 + 0.1;
-    this.baseAlpha = this.alpha;
-  }
-
-  update() {
-    this.x += this.vx;
-    this.y += this.vy;
-
-    /* Mouse repulsion */
-    if (mouse.x !== null) {
-      const dx   = this.x - mouse.x;
-      const dy   = this.y - mouse.y;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-      const R    = 130;
-      if (dist < R && dist > 0) {
-        const force = (R - dist) / R;
-        this.x += (dx / dist) * force * 1.8;
-        this.y += (dy / dist) * force * 1.8;
-      }
-    }
-
-    /* Bounce off edges */
-    if (this.x < 0 || this.x > canvas.width)  this.vx *= -1;
-    if (this.y < 0 || this.y > canvas.height)  this.vy *= -1;
-  }
-
-  draw() {
+  for (let r = 0; r < ROWS; r++) {
     ctx.beginPath();
-    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(99,102,241,${this.alpha})`;
-    ctx.fill();
-  }
-}
-
-function initParticles() {
-  const count = Math.min(Math.floor((canvas.width * canvas.height) / 7500), 130);
-  particles = Array.from({ length: count }, () => new Particle());
-}
-
-function drawConnections() {
-  const maxDist = 115;
-  for (let i = 0; i < particles.length; i++) {
-    for (let j = i + 1; j < particles.length; j++) {
-      const dx   = particles[i].x - particles[j].x;
-      const dy   = particles[i].y - particles[j].y;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist < maxDist) {
-        const alpha = (1 - dist / maxDist) * 0.22;
-        ctx.beginPath();
-        ctx.moveTo(particles[i].x, particles[i].y);
-        ctx.lineTo(particles[j].x, particles[j].y);
-        ctx.strokeStyle = `rgba(99,102,241,${alpha})`;
-        ctx.lineWidth = 0.6;
-        ctx.stroke();
-      }
+    for (let c = 0; c < COLS; c++) {
+      const i = r * COLS + c;
+      c === 0 ? ctx.moveTo(px(i), py(i)) : ctx.lineTo(px(i), py(i));
     }
+    ctx.stroke();
   }
-}
-
-function animateCanvas() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  particles.forEach(p => { p.update(); p.draw(); });
-  drawConnections();
-  requestAnimationFrame(animateCanvas);
-}
-
-resizeCanvas();
-initParticles();
-animateCanvas();
-
-/* ========= TYPEWRITER ========= */
-const roles = [
-  'Full Stack Developer',
-  'UI/UX Designer',
-  'Assessor de Diretoria · SBCA',
-  'Editor de Vídeos',
-  'Film Maker',
-  'Empreendedor & Visionário',
-];
-
-const twEl = document.getElementById('tw');
-let roleIdx = 0, charIdx = 0, isDeleting = false;
-
-function typeWriter() {
-  const current = roles[roleIdx];
-
-  if (isDeleting) {
-    twEl.textContent = current.slice(0, --charIdx);
-  } else {
-    twEl.textContent = current.slice(0, ++charIdx);
+  for (let c = 0; c < COLS; c++) {
+    ctx.beginPath();
+    for (let r = 0; r < ROWS; r++) {
+      const i = r * COLS + c;
+      r === 0 ? ctx.moveTo(px(i), py(i)) : ctx.lineTo(px(i), py(i));
+    }
+    ctx.stroke();
   }
 
-  let delay = isDeleting ? 48 : 88;
-
-  if (!isDeleting && charIdx === current.length) {
-    delay = 2400;
-    isDeleting = true;
-  } else if (isDeleting && charIdx === 0) {
-    isDeleting = false;
-    roleIdx = (roleIdx + 1) % roles.length;
-    delay = 350;
-  }
-
-  setTimeout(typeWriter, delay);
+  rafId = requestAnimationFrame(drawMesh);
 }
 
-typeWriter();
+buildMesh();
+drawMesh();
 
-/* ========= SCROLL REVEAL ========= */
-const revealEls = document.querySelectorAll('.reveal');
-const revealObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      revealObserver.unobserve(entry.target);
+let resizeTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => { buildMesh(); }, 200);
+}, { passive: true });
+
+/* ===== SCROLL REVEAL ===== */
+const revEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      io.unobserve(e.target);
     }
   });
-}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+}, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
 
-revealEls.forEach(el => revealObserver.observe(el));
+revEls.forEach(el => io.observe(el));
 
-/* ========= ANIMATED COUNTER ========= */
-function animateCount(el, target) {
-  const duration = 1600;
-  const fps      = 60;
-  const steps    = (duration / 1000) * fps;
-  const step     = target / steps;
-  let current    = 0;
-
-  const timer = setInterval(() => {
-    current = Math.min(current + step, target);
-    el.textContent = Math.floor(current);
-    if (current >= target) {
-      el.textContent = target;
-      clearInterval(timer);
-    }
-  }, 1000 / fps);
-}
-
-const statsGrid = document.querySelector('.stats-grid');
-if (statsGrid) {
-  const counterObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.querySelectorAll('.stat-num[data-target]').forEach(el => {
-          const val = parseInt(el.dataset.target, 10);
-          el.removeAttribute('data-target');
-          animateCount(el, val);
-        });
-        counterObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.5 });
-
-  counterObserver.observe(statsGrid);
-}
-
-/* ========= 3D TILT ON PROJECT CARDS ========= */
-document.querySelectorAll('[data-tilt]').forEach(card => {
-  let raf;
-
-  card.addEventListener('mousemove', e => {
-    cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(() => {
-      const rect   = card.getBoundingClientRect();
-      const x      = e.clientX - rect.left - rect.width  / 2;
-      const y      = e.clientY - rect.top  - rect.height / 2;
-      const tiltX  = -(y / (rect.height / 2)) * 7;
-      const tiltY  =  (x / (rect.width  / 2)) * 7;
-      card.style.transform    = `perspective(900px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translateY(-5px)`;
-      card.style.transition   = 'transform 0.05s linear';
-    });
-  });
-
-  card.addEventListener('mouseleave', () => {
-    cancelAnimationFrame(raf);
-    card.style.transition = 'transform 0.5s cubic-bezier(.23,1,.32,1), border-color 0.3s, box-shadow 0.3s';
-    card.style.transform  = '';
-    setTimeout(() => { card.style.transition = ''; }, 500);
-  });
-});
-
-/* ========= ACTIVE NAV LINK ON SCROLL ========= */
-const sections  = document.querySelectorAll('section[id]');
-const navLinks  = document.querySelectorAll('.nav-list a[href^="#"]');
+/* ===== ACTIVE NAV LINK ===== */
+const sections = document.querySelectorAll('section[id]');
+const navAs    = document.querySelectorAll('.nav-links a[href^="#"]');
 
 window.addEventListener('scroll', () => {
-  let current = '';
-  sections.forEach(s => {
-    if (window.scrollY >= s.offsetTop - 140) current = s.id;
-  });
-  navLinks.forEach(a => {
-    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  let cur = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 160) cur = s.id; });
+  navAs.forEach(a => {
+    const match = a.getAttribute('href') === '#' + cur;
+    a.classList.toggle('active', match);
   });
 }, { passive: true });
